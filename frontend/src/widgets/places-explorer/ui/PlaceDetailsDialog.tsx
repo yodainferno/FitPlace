@@ -1,7 +1,14 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { Clock3, MapPin, UserRound, X } from 'lucide-react';
+import {
+  Camera,
+  Clock3,
+  LocateFixed,
+  MapPin,
+  UserRound,
+  X,
+} from 'lucide-react';
 import {
   getPlaceCategoryLabel,
   PlaceRecommendationBadge,
@@ -38,7 +45,7 @@ export function PlaceDetailsDialog({
   return (
     <dialog
       ref={dialogRef}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(35rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-background p-0 text-foreground shadow-dialog backdrop:bg-foreground/45"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(45rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-background p-0 text-foreground shadow-dialog backdrop:bg-black/45"
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
@@ -76,10 +83,14 @@ export function PlaceDetailsDialog({
           value={place.recommendation}
           showDescription
         />
+        <div className="mt-5 grid min-h-36 place-content-center justify-items-center gap-2 rounded-md border border-border bg-surface px-4 py-8 text-center text-xs text-muted-foreground map:min-h-44">
+          <Camera size={24} aria-hidden="true" />
+          <p>Фотографии ещё не добавлены</p>
+        </div>
         <p className="my-6 text-sm leading-[1.7] text-muted-foreground wrap-anywhere">
           {place.about?.description || 'Описание пока не добавлено.'}
         </p>
-        <dl className="grid gap-4.5 border-t border-border pt-5">
+        <dl className="grid gap-5 border-t border-border pt-5 map:grid-cols-2">
           <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-1">
             <MapPin
               size={18}
@@ -111,6 +122,18 @@ export function PlaceDetailsDialog({
             <dt className="text-[11px] text-muted-foreground">Автор</dt>
             <dd className="text-[13px] leading-relaxed wrap-anywhere">
               {place.user_id || 'Не указан'}
+            </dd>
+          </div>
+          <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-1">
+            <LocateFixed
+              size={18}
+              className="row-span-2 mt-0.5 text-primary"
+              aria-hidden="true"
+            />
+            <dt className="text-[11px] text-muted-foreground">Координаты</dt>
+            <dd className="text-[13px] leading-relaxed wrap-anywhere">
+              {place.location.latitude.toFixed(5)},{' '}
+              {place.location.longitude.toFixed(5)}
             </dd>
           </div>
         </dl>

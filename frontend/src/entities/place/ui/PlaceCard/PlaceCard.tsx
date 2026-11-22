@@ -14,11 +14,11 @@ export function PlaceCard({ place, onClick }: PlaceCardProps) {
     <button
       type="button"
       className={cn(
-        'flex w-full flex-col gap-2 border-0 border-b border-l-[3px] border-b-border bg-background p-4 text-left text-foreground',
+        'flex w-full flex-col gap-1.5 border-0 border-b border-l-[3px] border-b-border bg-background px-3.5 py-3 text-left text-foreground',
         'focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-primary',
         place.highlight
           ? 'border-l-secondary bg-secondary/8 hover:bg-secondary/12'
-          : 'border-l-transparent hover:bg-primary/5',
+          : 'border-l-transparent hover:bg-surface',
       )}
       aria-haspopup="dialog"
       aria-pressed={Boolean(place.highlight)}
@@ -31,7 +31,7 @@ export function PlaceCard({ place, onClick }: PlaceCardProps) {
         {getPlaceCategoryLabel(place.category)}
       </span>
       <span className="flex items-start justify-between gap-3">
-        <span className="text-[15px] leading-[1.4] font-semibold wrap-anywhere">
+        <span className="text-sm leading-[1.4] font-semibold wrap-anywhere">
           {place.name}
         </span>
         <ChevronRight
@@ -40,7 +40,7 @@ export function PlaceCard({ place, onClick }: PlaceCardProps) {
           aria-hidden="true"
         />
       </span>
-      <span className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground wrap-anywhere">
+      <span className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground wrap-anywhere">
         <MapPin size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
         <span>{place.location.address}</span>
       </span>

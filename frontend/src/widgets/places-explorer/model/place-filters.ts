@@ -24,13 +24,29 @@ const recommendationParamSchema = z
   .transform(Number)
   .pipe(z.enum(PlaceRecommendation));
 
+export function getRecommendationBounds(
+  levels: PlaceFilters['recommendations'],
+): [PlaceRecommendation, PlaceRecommendation] {
+  const sorted = [...levels].sort((a, b) => a - b);
+  return [
+    sorted[0] ?? PlaceRecommendation.Ordinary,
+    sorted[sorted.length - 1] ?? PlaceRecommendation.WorthTrip,
+  ];
+}
+
 export function readRecommendations(
   raw: string | null,
 ): PlaceFilters['recommendations'] {
-  return parseQueryArray(
+  const selected = parseQueryArray(
     raw,
     recommendationParamSchema,
     DEFAULT_PLACE_FILTERS.recommendations,
+  );
+  const [from, to] = getRecommendationBounds(selected);
+
+  // Older checkbox URLs may contain gaps; the slider represents a continuous range.
+  return PLACE_RECOMMENDATION_LEVELS.filter(
+    (level) => level >= from && level <= to,
   );
 }
 

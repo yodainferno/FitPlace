@@ -25,7 +25,7 @@ export function PlaceMapPin({ value }: PlaceMapPinProps) {
         <Icon
           size={12}
           strokeWidth={2.5}
-          className="absolute top-2 left-1/2 -translate-x-1/2 text-white"
+          className="absolute top-2 left-1/2 -translate-x-1/2 text-background"
         />
       )}
     </span>

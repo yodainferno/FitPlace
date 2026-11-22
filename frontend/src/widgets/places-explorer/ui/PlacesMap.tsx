@@ -31,6 +31,7 @@ import {
 import cls from './PlacesMap.module.css';
 
 const MARKER_ICON_SIZE = PLACE_MAP_PIN_SIZE;
+
 // MapPin's tip is (12, 22), not the center (12, 12) of its 24x24 viewBox.
 const MARKER_OFFSET: [number, number] = [
   0,
@@ -79,7 +80,7 @@ function getPadding(map: MapRef, isSidebarOpen: boolean) {
         left: 32,
         bottom: isSidebarOpen ? Math.round(clientHeight * 0.52) + 24 : 64,
       }
-    : { top: 72, right: 72, bottom: 72, left: isSidebarOpen ? 416 : 72 };
+    : { top: 72, right: 72, bottom: 72, left: isSidebarOpen ? 344 : 72 };
 }
 
 export default function PlacesMap({
@@ -170,7 +171,7 @@ export default function PlacesMap({
 
   const noticeClassName = cn(
     'absolute right-4 bottom-10 z-1 flex max-w-[min(22.5rem,calc(100%-2rem))] items-center gap-2 rounded border border-border bg-background px-3.5 py-2.5 text-xs text-muted-foreground',
-    isSidebarOpen && 'max-map:bottom-[calc(52dvh+54px)]',
+    isSidebarOpen && 'max-map:bottom-[calc(52%+54px)]',
   );
 
   return (

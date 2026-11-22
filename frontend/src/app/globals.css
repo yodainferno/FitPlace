@@ -1,21 +1,21 @@
 @import 'tailwindcss' source('../');
 
 @theme static {
-  --color-primary: #237d83;
-  --color-primary-hover: color-mix(in srgb, #237d83 85%, black);
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #bb405c;
-  --color-secondary-hover: color-mix(in srgb, #bb405c 85%, black);
-  --color-secondary-foreground: #ffffff;
+  --color-primary: light-dark(#237d83, #74c4ca);
+  --color-primary-hover: light-dark(#1e6a6f, #90d1d6);
+  --color-primary-foreground: light-dark(#ffffff, #142a2c);
+  --color-secondary: light-dark(#bb405c, #e991a5);
+  --color-secondary-hover: light-dark(#9f364e, #efaabd);
+  --color-secondary-foreground: light-dark(#ffffff, #391421);
 
-  --color-background: #ffffff;
-  --color-surface: #f6f8f8;
-  --color-foreground: #24282b;
-  --color-muted-foreground: #58666b;
-  --color-border: #dce5e6;
-  --color-destructive: #b42318;
-  --color-recommendation-detour: #a5660c;
-  --color-recommendation-detour-foreground: #7e4c09;
+  --color-background: light-dark(#ffffff, #1e2526);
+  --color-surface: light-dark(#f6f8f8, #182021);
+  --color-foreground: light-dark(#24282b, #eef3f3);
+  --color-muted-foreground: light-dark(#58666b, #acbbbe);
+  --color-border: light-dark(#dce5e6, #394849);
+  --color-destructive: light-dark(#b42318, #ffaaa1);
+  --color-recommendation-detour: light-dark(#a5660c, #e6b966);
+  --color-recommendation-detour-foreground: light-dark(#7e4c09, #f2cf8c);
 
   --font-sans: Arial, Helvetica, sans-serif;
   --breakpoint-map: 45.0625rem;
@@ -26,7 +26,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: light dark;
   }
 
   body {

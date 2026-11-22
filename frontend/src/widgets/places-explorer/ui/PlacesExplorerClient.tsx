@@ -1,7 +1,6 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import {
@@ -97,7 +96,7 @@ export function PlacesExplorerClient({
 
   return (
     <main
-      className="relative h-dvh w-full overflow-hidden bg-surface text-foreground"
+      className="relative min-h-0 w-full flex-1 overflow-hidden bg-surface text-foreground"
       lang="ru"
     >
       <PlacesMap
@@ -111,19 +110,16 @@ export function PlacesExplorerClient({
       {isSidebarOpen ? (
         <aside
           id="places-sidebar"
-          className="absolute inset-x-3 bottom-3 z-2 h-[52dvh] overflow-y-auto overscroll-contain rounded-lg border border-border bg-background shadow-panel map:inset-y-4 map:right-auto map:left-4 map:flex map:h-auto map:w-90 map:flex-col map:overflow-hidden"
+          className="absolute inset-x-3 bottom-3 z-2 h-[52%] overflow-y-auto overscroll-contain rounded-lg border border-border bg-background shadow-panel map:inset-y-4 map:right-auto map:left-4 map:flex map:h-auto map:w-72 map:flex-col map:overflow-hidden"
           aria-label="Места и фильтры"
         >
           <header className="sticky top-0 z-1 flex shrink-0 items-center gap-2.5 border-b border-border bg-background px-3.5 py-3 map:static map:p-4">
-            <h1 className="mr-auto">
-              <Image
-                src="/brand/fitplace-logo.svg"
-                alt="Fitplace"
-                width={160}
-                height={43}
-                className="h-auto w-40"
-              />
-            </h1>
+            <div className="mr-auto min-w-0">
+              <h1 className="text-base leading-snug font-semibold wrap-anywhere">
+                Места для открытий
+              </h1>
+              <p className="mt-1 text-xs text-muted-foreground">Москва</p>
+            </div>
             <IconButton
               label="Скрыть список мест"
               aria-expanded={true}
@@ -201,6 +197,9 @@ export function PlacesExplorerClient({
               </div>
             )}
           </div>
+          <footer className="shrink-0 border-t border-border bg-surface px-3.5 py-2 text-[11px] text-muted-foreground">
+            Москва · Демо-места
+          </footer>
         </aside>
       ) : (
         <button

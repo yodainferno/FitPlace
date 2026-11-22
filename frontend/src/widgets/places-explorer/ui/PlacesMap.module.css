@@ -13,6 +13,6 @@
 
 @media (max-width: 720px) {
   .withSidebar :global(.maplibregl-ctrl-bottom-right) {
-    bottom: calc(52dvh + 24px);
+    bottom: calc(52% + 24px);
   }
 }

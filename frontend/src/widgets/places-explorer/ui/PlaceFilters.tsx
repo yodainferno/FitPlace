@@ -1,10 +1,16 @@
+import * as Slider from '@radix-ui/react-slider';
 import { Search } from 'lucide-react';
 import {
   getPlaceCategoryLabel,
   getPlaceRecommendationLabel,
   PLACE_RECOMMENDATION_LEVELS,
+  PlaceRecommendation,
 } from '@/src/entities/place';
-import type { PlaceFilters as PlaceFiltersValue } from '../model/place-filters';
+import { cn } from '@/src/shared/lib';
+import {
+  getRecommendationBounds,
+  type PlaceFilters as PlaceFiltersValue,
+} from '../model/place-filters';
 
 type PlaceFiltersProps = {
   categories: string[];
@@ -17,6 +23,12 @@ export function PlaceFilters({
   value,
   onChange,
 }: PlaceFiltersProps) {
+  const [from, to] = getRecommendationBounds(value.recommendations);
+  const bounds = [
+    { label: 'От', value: from },
+    { label: 'До', value: to },
+  ];
+
   return (
     <div className="grid shrink-0 gap-3 border-b border-border px-3.5 py-3 map:p-4">
       <label className="flex min-w-0 items-center gap-2 rounded-[5px] border border-border bg-surface px-2.5 py-2.5 text-muted-foreground focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-primary">
@@ -51,35 +63,72 @@ export function PlaceFilters({
           </select>
         </label>
         <fieldset className="min-w-0">
-          <legend className="mb-1.5 text-[11px] font-semibold text-muted-foreground">
+          <legend className="mb-2 text-[11px] font-semibold text-muted-foreground">
             Рекомендации
           </legend>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-            {PLACE_RECOMMENDATION_LEVELS.map((level) => (
-              <label
-                key={level}
-                className="flex min-h-8 min-w-0 cursor-pointer items-start gap-2 py-1 text-xs leading-5 text-foreground"
-              >
-                <input
-                  type="checkbox"
-                  className="mt-1 size-3.5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  checked={value.recommendations.includes(level)}
-                  onChange={(event) =>
-                    onChange({
-                      ...value,
-                      recommendations: event.target.checked
-                        ? [...value.recommendations, level]
-                        : value.recommendations.filter(
-                            (selected) => selected !== level,
-                          ),
-                    })
-                  }
+          <div className="grid grid-cols-2 gap-3">
+            {bounds.map((bound) => (
+              <div key={bound.label} className="grid min-w-0 gap-1">
+                <span className="text-[10px] text-muted-foreground">
+                  {bound.label}
+                </span>
+                <output className="min-h-8 text-xs leading-4 text-foreground">
+                  {getPlaceRecommendationLabel(bound.value)}
+                </output>
+              </div>
+            ))}
+          </div>
+          <div className="px-3">
+            {/* Allow thumb swaps so equal bounds can be dragged apart either way. */}
+            <Slider.Root
+              className="relative flex h-10 w-full cursor-pointer touch-none select-none items-center"
+              min={PlaceRecommendation.Ordinary}
+              max={PlaceRecommendation.WorthTrip}
+              step={1}
+              minStepsBetweenThumbs={0}
+              value={[from, to]}
+              onValueChange={([nextFrom, nextTo]) => {
+                if (nextFrom === undefined || nextTo === undefined) return;
+
+                onChange({
+                  ...value,
+                  recommendations: PLACE_RECOMMENDATION_LEVELS.filter(
+                    (level) => level >= nextFrom && level <= nextTo,
+                  ),
+                });
+              }}
+            >
+              <Slider.Track className="relative h-1.5 grow rounded-full bg-border">
+                <Slider.Range className="absolute h-full rounded-full bg-primary" />
+              </Slider.Track>
+              {bounds.map((bound) => (
+                <Slider.Thumb
+                  key={bound.label}
+                  aria-label={`Рекомендации ${bound.label.toLowerCase()}`}
+                  aria-valuetext={getPlaceRecommendationLabel(bound.value)}
+                  title={`${bound.label}: ${getPlaceRecommendationLabel(bound.value)}`}
+                  className="relative block size-5 cursor-grab rounded-full border-2 border-primary bg-background shadow-sm outline-none after:absolute after:-inset-3 after:rounded-full hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:cursor-grabbing"
                 />
-                <span className="wrap-anywhere">
+              ))}
+            </Slider.Root>
+            <div
+              className="grid min-h-8 grid-cols-4 gap-2 text-[10px] leading-3.5"
+              aria-hidden="true"
+            >
+              {PLACE_RECOMMENDATION_LEVELS.map((level) => (
+                <span
+                  key={level}
+                  className={cn(
+                    'min-w-0 text-center wrap-anywhere',
+                    level >= from && level <= to
+                      ? 'font-semibold text-primary'
+                      : 'text-muted-foreground',
+                  )}
+                >
                   {getPlaceRecommendationLabel(level)}
                 </span>
-              </label>
-            ))}
+              ))}
+            </div>
           </div>
         </fieldset>
       </div>
