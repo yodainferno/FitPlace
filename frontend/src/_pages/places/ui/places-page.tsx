@@ -1,9 +1,13 @@
-import { PlacesExplorer } from '@/src/widgets/places-explorer';
+import { Suspense } from 'react';
+import {
+  PlacesExplorer,
+  PlacesExplorerLoading,
+} from '@/src/widgets/places-explorer';
 
 export default function PlacesPage() {
   return (
-    <div>
+    <Suspense fallback={<PlacesExplorerLoading />}>
       <PlacesExplorer />
-    </div>
+    </Suspense>
   );
 }
