@@ -23,7 +23,7 @@ import type { MapFocusRequest } from '../model/map-focus-request';
 import { usePlaceFilters } from '../model/usePlaceFilters';
 import { usePlaceMapView } from '../model/usePlaceMapView';
 import { PlaceFilters } from './PlaceFilters';
-import { PlaceDetailsDialog } from './PlaceDetailsDialog';
+// import { PlaceDetailsDialog } from './PlaceDetailsDialog';
 
 const PlacesMap = dynamic(() => import('./PlacesMap'), {
   ssr: false,
@@ -49,7 +49,6 @@ export function PlacesExplorerClient({
   const router = useRouter();
 
   const [isRefreshing, startTransition] = useTransition();
-  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [mapFocusRequest, setMapFocusRequest] =
     useState<MapFocusRequest | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -78,17 +77,24 @@ export function PlacesExplorerClient({
     () =>
       filteredPlaces.map((place) => ({
         ...place,
-        highlight: place.id === selectedPlaceId,
+        highlight: false, //place.id === selectedPlaceId,
       })),
-    [filteredPlaces, selectedPlaceId],
+    [filteredPlaces],
   );
-  const selectedPlace = places.find((place) => place.id === selectedPlaceId);
+  // const selectedPlace = places.find((place) => place.id === selectedPlaceId);
   const hasFilters = Boolean(
     filters.query ||
     filters.category ||
     filters.recommendations.length !== PLACE_RECOMMENDATION_LEVELS.length,
   );
-  const openPlace = (place: PlaceOnMap) => setSelectedPlaceId(place.id);
+  const openPlace = (place: PlaceOnMap) => {
+    const url = new URL(window.location.href);
+    url.pathname = `/places/${encodeURIComponent(place.id)}`;
+
+    router.push(`${url.pathname}${url.search}`, {
+      scroll: false,
+    });
+  };
   const openPlaceFromList = (place: PlaceOnMap) => {
     setMapFocusRequest({ location: place.location, isSidebarOpen });
     openPlace(place);
@@ -214,12 +220,6 @@ export function PlacesExplorerClient({
           <ListFilter size={19} aria-hidden="true" />
           <span>Места ({filteredPlaces.length})</span>
         </button>
-      )}
-      {selectedPlace && (
-        <PlaceDetailsDialog
-          place={selectedPlace}
-          onClose={() => setSelectedPlaceId(null)}
-        />
       )}
     </main>
   );
