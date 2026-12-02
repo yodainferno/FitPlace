@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import {
   AlertCircle,
@@ -47,13 +47,18 @@ export function PlacesExplorerClient({
   hasLoadError = false,
 }: PlacesExplorerClientProps) {
   const router = useRouter();
+  const params = useParams();
+  const selectedPlaceId = typeof params.id === 'string' ? params.id : null;
 
   const [isRefreshing, startTransition] = useTransition();
   const [mapFocusRequest, setMapFocusRequest] =
     useState<MapFocusRequest | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  const { mapView, setMapView } = usePlaceMapView();
+  const selectedPlaceLocation = places.find(
+    (place) => place.id === selectedPlaceId,
+  )?.location;
+  const { mapView, setMapView } = usePlaceMapView(selectedPlaceLocation);
 
   const categories = useMemo(
     () =>
@@ -77,11 +82,10 @@ export function PlacesExplorerClient({
     () =>
       filteredPlaces.map((place) => ({
         ...place,
-        highlight: false, //place.id === selectedPlaceId,
+        highlight: place.id === selectedPlaceId,
       })),
-    [filteredPlaces],
+    [filteredPlaces, selectedPlaceId],
   );
-  // const selectedPlace = places.find((place) => place.id === selectedPlaceId);
   const hasFilters = Boolean(
     filters.query ||
     filters.category ||

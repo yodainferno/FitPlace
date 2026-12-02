@@ -217,6 +217,7 @@ export default function PlacesMap({
             longitude={place.location.longitude}
             anchor="center"
             offset={MARKER_OFFSET}
+            style={place.highlight ? { zIndex: 3 } : undefined}
             ref={(marker) => {
               // Interaction and accessibility belong to the inner button.
               const element = marker?.getElement();
@@ -237,10 +238,11 @@ export default function PlacesMap({
               className={cn(
                 'flex size-11 items-center justify-center rounded border-0 bg-transparent p-0 drop-shadow-[0_2px_2px_rgb(36_40_43_/_25%)]',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                // Scale around the SVG tip at (12, 22) in its 24x24 viewBox.
+                '[&>span]:origin-[50%_91.666667%] [&>span]:transition-transform motion-reduce:[&>span]:transition-none',
                 getPlaceRecommendationMarkerClassName(place.recommendation),
                 'hover:brightness-90',
-                place.highlight &&
-                  'outline-2 outline-offset-2 outline-foreground/70',
+                place.highlight && '[&>span]:scale-150',
               )}
               onMouseEnter={() => setHoveredPlaceId(place.id)}
               onMouseLeave={() => clearHover(place.id)}

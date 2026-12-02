@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const MAX_MAP_ZOOM = 22;
 export const MAX_MAP_PITCH = 85;
+export const PLACE_MAP_ZOOM = 15;
 const MAX_MAP_LATITUDE = 85.051129;
 
 const numberParamSchema = z
@@ -22,6 +23,12 @@ const mapViewStateSchema = z.object({
 });
 
 export type MapViewState = z.output<typeof mapViewStateSchema>;
+export type MapCoordinates = Pick<MapViewState, 'longitude' | 'latitude'>;
+
+const mapCoordinatesSchema = mapViewStateSchema.pick({
+  longitude: true,
+  latitude: true,
+});
 
 export const DEFAULT_MAP_VIEW: MapViewState = {
   longitude: 37.6,
@@ -33,16 +40,40 @@ export const DEFAULT_MAP_VIEW: MapViewState = {
 
 export function readMapViewState(
   params: Pick<URLSearchParams, 'get'>,
+  fallbackLocation?: MapCoordinates,
 ): MapViewState | null {
-  const result = mapViewStateSchema.safeParse({
+  const coordinates = mapCoordinatesSchema.safeParse({
     longitude: params.get('lng'),
     latitude: params.get('lat'),
-    zoom: params.get('zoom'),
-    bearing: params.get('bearing') ?? '0',
-    pitch: params.get('pitch') ?? '0',
   });
+  const fallbackCoordinates = mapCoordinatesSchema.safeParse({
+    longitude: fallbackLocation?.longitude.toString(),
+    latitude: fallbackLocation?.latitude.toString(),
+  });
+  const center = coordinates.success
+    ? coordinates.data
+    : fallbackCoordinates.success
+      ? fallbackCoordinates.data
+      : null;
 
-  return result.success ? result.data : null;
+  if (!center) return null;
+
+  const zoom = mapViewStateSchema.shape.zoom.safeParse(params.get('zoom'));
+  const bearing = mapViewStateSchema.shape.bearing.safeParse(
+    params.get('bearing'),
+  );
+  const pitch = mapViewStateSchema.shape.pitch.safeParse(params.get('pitch'));
+
+  return {
+    ...center,
+    zoom: zoom.success
+      ? zoom.data
+      : coordinates.success
+        ? DEFAULT_MAP_VIEW.zoom
+        : PLACE_MAP_ZOOM,
+    bearing: bearing.success ? bearing.data : DEFAULT_MAP_VIEW.bearing,
+    pitch: pitch.success ? pitch.data : DEFAULT_MAP_VIEW.pitch,
+  };
 }
 
 function wrapAngle(value: number): number {

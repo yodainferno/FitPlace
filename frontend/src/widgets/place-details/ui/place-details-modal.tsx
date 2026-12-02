@@ -1,27 +1,39 @@
 'use client';
 
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
+import { IconButton } from '@/src/shared/ui/IconButton';
 
 export function PlaceDetailsModal({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const [container, setContainer] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    // Wait for the client-only map to mount before adding a portal to its DOM.
+    const syncContainer = () => {
+      const canvas = document.querySelector('main[lang="ru"] canvas');
+      setContainer(canvas?.closest('main') ?? null);
+    };
+    syncContainer();
+    const observer = new MutationObserver(syncContainer);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
 
+  useEffect(() => {
+    if (!container) return;
     const previousFocus = document.activeElement;
-    dialog.showModal();
+    panelRef.current?.focus({ preventScroll: true });
 
     return () => {
-      dialog.close();
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
         previousFocus.focus({ preventScroll: true });
       }
     };
-  }, []);
+  }, [container]);
 
   function closeModal() {
     const url = new URL(window.location.href);
@@ -32,28 +44,29 @@ export function PlaceDetailsModal({ children }: { children: ReactNode }) {
     });
   }
 
-  return (
-    <dialog
-      ref={dialogRef}
+  if (!container) return null;
+
+  return createPortal(
+    <aside
+      ref={panelRef}
+      tabIndex={-1}
       aria-label="Карточка места"
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-current/20 bg-background p-6 text-foreground backdrop:bg-black/45"
-      onCancel={(event) => {
+      className="absolute inset-y-4 left-80 z-3 flex w-96 flex-col overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-panel focus:outline-none"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
         event.preventDefault();
         closeModal();
       }}
     >
-      <div className="mb-4 flex justify-end">
-        <button
-          type="button"
-          aria-label="Закрыть карточку места"
-          title="Закрыть карточку места"
-          className="grid size-10 shrink-0 cursor-pointer place-items-center rounded hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2"
-          onClick={() => closeModal()}
-        >
+      <div className="flex shrink-0 justify-end border-b border-border px-4 py-2">
+        <IconButton label="Закрыть карточку места" onClick={closeModal}>
           <X size={20} aria-hidden="true" />
-        </button>
+        </IconButton>
       </div>
-      {children}
-    </dialog>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5">
+        {children}
+      </div>
+    </aside>,
+    container,
   );
 }
