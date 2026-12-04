@@ -31,3 +31,7 @@ export type PublishedPlace = z.infer<typeof publishedPlaceSchema>;
 export function checkPublishedPlacesSchema(data: unknown): PublishedPlace[] {
   return publishedPlacesSchema.parse(data);
 }
+
+export function checkPlaceDetailSchema(data: unknown): PublishedPlace {
+  return publishedPlaceSchema.parse(data);
+}

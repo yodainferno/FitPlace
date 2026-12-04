@@ -1,1 +1,3 @@
-export { PlacesPage as default } from '@/src/_pages/places';
+export default function Page() {
+  return null;
+}
