@@ -1,3 +1,5 @@
+'use client';
+
 import { ChevronRight, MapPin } from 'lucide-react';
 import { cn } from '@/src/shared/lib';
 import { getPlaceCategoryLabel } from '../../model/place-labels';
