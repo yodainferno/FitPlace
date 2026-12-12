@@ -1,6 +1,8 @@
 import { getPlacesByCategory } from '../api/getPlacesByCategory';
 import { AlertCircle } from 'lucide-react';
 import { PlaceCard, PlaceOnMap } from '@/src/entities/place';
+import { getCategoryById } from '@/src/entities/category';
+import { notFound } from 'next/navigation';
 
 export async function CategoriesList({
   params,
@@ -9,6 +11,15 @@ export async function CategoriesList({
   const { category } = await params;
   const { q: _q } = await searchParams;
   const q: string = (_q instanceof Array ? _q[0] : _q) ?? '';
+
+  const responseCategory = await getCategoryById(category);
+  if (responseCategory.state === 'error') {
+    if (responseCategory.status === 404) {
+      notFound();
+    } else {
+      throw new Error('Не удалось загрузить категорию');
+    }
+  }
 
   const response = await getPlacesByCategory(category, q);
 
