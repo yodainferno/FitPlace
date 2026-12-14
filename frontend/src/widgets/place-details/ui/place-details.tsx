@@ -12,8 +12,14 @@ import {
   type Place,
 } from '@/src/entities/place';
 import { gePlaceDetails } from '../api/gePlaceDetails';
+import { PlaceDetailsReviews } from '@/src/widgets/place-details/ui/place-details-reviews';
+import { Suspense } from 'react';
+import { getPlaceReviews } from '@/src/entities/review';
+import { ReviewsBoundary } from '@/src/widgets/place-details/ui/reviews-boundary';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
+  const reviewsResponsePromise = getPlaceReviews(id);
+
   const response = await gePlaceDetails(id);
 
   if (response.state !== 'success') {
@@ -113,6 +119,18 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
           </dd>
         </div>
       </dl>
+
+      <section
+        aria-label="Отзывы о месте"
+        className="space-y-3 border-t border-border pt-5"
+      >
+        <h2 className="text-base font-semibold">Отзывы</h2>
+        <Suspense fallback={<p>Загружаем отзывы…</p>}>
+          <ReviewsBoundary>
+            <PlaceDetailsReviews placeReviewsPromise={reviewsResponsePromise} />
+          </ReviewsBoundary>
+        </Suspense>
+      </section>
 
       <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
         ID места: <span className="font-mono">{place.id}</span>
