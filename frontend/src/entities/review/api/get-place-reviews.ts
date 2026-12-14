@@ -1,10 +1,17 @@
 import 'server-only';
 
 import { requestJson } from '@/src/shared/api';
-import { checkPlaceReviewsSchema } from '../model/place-review-schema';
+import {
+  checkPlaceReviewsSchema,
+  PlaceReview,
+} from '../model/place-review-schema';
+// import {duration} from "@/src/shared/lib/duration";
 
 export async function getPlaceReviews(placeId: string) {
-  return requestJson({
+  // console.log('getPlaceReviews', (new Date()).getTime()/1000);
+  // await duration(5000)
+
+  return requestJson<PlaceReview[]>({
     path: '/reviews',
     modifyUrl: (url) => {
       url.searchParams.set('placeId', placeId);

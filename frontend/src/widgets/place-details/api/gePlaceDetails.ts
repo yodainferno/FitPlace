@@ -10,6 +10,7 @@ export async function gePlaceDetails(
   if (!id) {
     return createErrorState({ meta: 'No place ID provided' });
   }
+  // console.log('gePlaceDetails', (new Date()).getTime()/1000);
 
   return requestJson({
     path: `/places/${encodeURIComponent(id)}`,
