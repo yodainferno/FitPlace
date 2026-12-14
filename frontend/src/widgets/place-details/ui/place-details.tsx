@@ -15,6 +15,7 @@ import { gePlaceDetails } from '../api/gePlaceDetails';
 import { PlaceDetailsReviews } from '@/src/widgets/place-details/ui/place-details-reviews';
 import { Suspense } from 'react';
 import { getPlaceReviews } from '@/src/entities/review';
+import { ReviewsBoundary } from '@/src/widgets/place-details/ui/reviews-boundary';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
@@ -125,7 +126,9 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
       >
         <h2 className="text-base font-semibold">Отзывы</h2>
         <Suspense fallback={<p>Загружаем отзывы…</p>}>
-          <PlaceDetailsReviews placeReviewsPromise={reviewsResponsePromise} />
+          <ReviewsBoundary>
+            <PlaceDetailsReviews placeReviewsPromise={reviewsResponsePromise} />
+          </ReviewsBoundary>
         </Suspense>
       </section>
 
