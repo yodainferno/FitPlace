@@ -24,7 +24,14 @@ export default async function PhotosPage({
           <p className="text-sm text-muted-foreground">Фотографий пока нет.</p>
         ) : (
           result.data.map((photo) => (
-            <PhotoFigure key={photo.id} photo={photo} />
+            <Link
+              key={photo.id}
+              href={`/places/${encodeURIComponent(id)}/photos/${encodeURIComponent(photo.id)}`}
+              scroll={false}
+              className="block"
+            >
+              <PhotoFigure photo={photo} />
+            </Link>
           ))
         )}
       </div>

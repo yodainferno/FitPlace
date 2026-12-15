@@ -13,3 +13,7 @@ export type Photo = z.infer<typeof photoSchema>;
 export function checkPhotosSchema(data: unknown): Photo[] {
   return photosSchema.parse(data);
 }
+
+export function checkPhotoSchema(data: unknown): Photo {
+  return photoSchema.parse(data);
+}
