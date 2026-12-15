@@ -1,6 +1,5 @@
 import {
   AlertCircle,
-  Camera,
   Clock3,
   LocateFixed,
   MapPin,
@@ -15,10 +14,13 @@ import { gePlaceDetails } from '../api/gePlaceDetails';
 import { PlaceDetailsReviews } from '@/src/widgets/place-details/ui/place-details-reviews';
 import { Suspense } from 'react';
 import { getPlaceReviews } from '@/src/entities/review';
-import { ReviewsBoundary } from '@/src/widgets/place-details/ui/reviews-boundary';
+import { ErrorBoundary } from 'react-error-boundary';
+import { getPlacePhotos } from '@/src/entities/photo';
+import { PlaceDetailsPhotos } from './place-details-photos';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
+  const photosResponsePromise = getPlacePhotos(id, 1);
 
   const response = await gePlaceDetails(id);
 
@@ -57,10 +59,16 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
       </header>
 
       <section aria-label="Фотографии места">
-        <div className="grid aspect-[16/7] min-h-36 place-content-center justify-items-center gap-2 rounded-md border border-border bg-surface px-4 py-6 text-center text-muted-foreground">
-          <Camera size={28} strokeWidth={1.5} aria-hidden="true" />
-          <p className="text-sm">Фотографии ещё не добавлены</p>
-        </div>
+        <Suspense fallback={<p>Загружаем фотографии…</p>}>
+          <ErrorBoundary
+            fallback={<p role="alert">Не удалось загрузить фотографии ((</p>}
+          >
+            <PlaceDetailsPhotos
+              placeId={id}
+              photosPromise={photosResponsePromise}
+            />
+          </ErrorBoundary>
+        </Suspense>
       </section>
 
       <section className="space-y-2">
@@ -126,9 +134,11 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
       >
         <h2 className="text-base font-semibold">Отзывы</h2>
         <Suspense fallback={<p>Загружаем отзывы…</p>}>
-          <ReviewsBoundary>
+          <ErrorBoundary
+            fallback={<p role="alert">Не удалось загрузить отзывы ((</p>}
+          >
             <PlaceDetailsReviews placeReviewsPromise={reviewsResponsePromise} />
-          </ReviewsBoundary>
+          </ErrorBoundary>
         </Suspense>
       </section>
 
