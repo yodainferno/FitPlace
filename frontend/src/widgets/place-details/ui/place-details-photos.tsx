@@ -34,7 +34,14 @@ export async function PlaceDetailsPhotos({
       >
         Все фотографии
       </Link>
-      <PhotoFigure photo={photo} />
+      <Link
+        key={photo.id}
+        href={`/places/${placeId}/photos/${encodeURIComponent(photo.id)}`}
+        scroll={false}
+        className="block"
+      >
+        <PhotoFigure photo={photo} />
+      </Link>
     </div>
   );
 }
