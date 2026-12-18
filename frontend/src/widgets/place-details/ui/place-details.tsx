@@ -18,6 +18,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { getPlacePhotos } from '@/src/entities/photo';
 import { PlaceDetailsPhotos } from './place-details-photos';
 import { EditPlaceForm } from '@/src/features/edit-place';
+import { EditWorkingHoursForm } from '@/src/features/edit-working-hours';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
@@ -150,6 +151,11 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
           id={place.id}
           name={place.name}
           description={place.about?.description ?? ''}
+        />
+        <EditWorkingHoursForm
+          key={place.id}
+          id={place.id}
+          workingHours={place.about?.workingHours ?? ''}
         />
       </section>
 

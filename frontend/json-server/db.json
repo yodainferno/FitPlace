@@ -69,7 +69,9 @@
     {
       "id": "place-1",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Лесная площадка с турниками",
       "about": {
@@ -86,7 +88,9 @@
     {
       "id": "place-2",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Лестница для интервальных тренировок",
       "about": {
@@ -103,7 +107,9 @@
     {
       "id": "place-3",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Памп-трек у парка",
       "about": {
@@ -120,7 +126,9 @@
     {
       "id": "place-4",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "Открытый скалодром в парке",
       "about": {
@@ -137,7 +145,9 @@
     {
       "id": "place-5",
       "user_id": "user-5",
-      "publishState": { "status": "IN_REVIEW" },
+      "publishState": {
+        "status": "IN_REVIEW"
+      },
       "category": "workout",
       "name": "Турники у набережной",
       "about": {
@@ -172,7 +182,9 @@
     {
       "id": "place-7",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Горького",
       "about": {
@@ -189,7 +201,9 @@
     {
       "id": "place-8",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Нескучный сад",
       "about": {
@@ -206,7 +220,9 @@
     {
       "id": "place-9",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Лужнецкая набережная",
       "about": {
@@ -223,7 +239,9 @@
     {
       "id": "place-10",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Воробьёвы горы",
       "about": {
@@ -240,7 +258,9 @@
     {
       "id": "place-11",
       "user_id": "user-5",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк искусств Музеон",
       "about": {
@@ -257,7 +277,9 @@
     {
       "id": "place-12",
       "user_id": "user-6",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Коломенское",
       "about": {
@@ -274,7 +296,9 @@
     {
       "id": "place-13",
       "user_id": "user-7",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Царицыно",
       "about": {
@@ -291,7 +315,9 @@
     {
       "id": "place-14",
       "user_id": "user-8",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Измайловский парк",
       "about": {
@@ -308,7 +334,9 @@
     {
       "id": "place-15",
       "user_id": "user-9",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Кузьминский лесопарк",
       "about": {
@@ -325,7 +353,9 @@
     {
       "id": "place-16",
       "user_id": "user-10",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк усадьбы Люблино",
       "about": {
@@ -342,7 +372,9 @@
     {
       "id": "place-17",
       "user_id": "user-11",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Лесопарк Кусково",
       "about": {
@@ -359,7 +391,9 @@
     {
       "id": "place-18",
       "user_id": "user-12",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Терлецкая дубрава",
       "about": {
@@ -376,7 +410,9 @@
     {
       "id": "place-19",
       "user_id": "user-13",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Перовский парк",
       "about": {
@@ -393,7 +429,9 @@
     {
       "id": "place-20",
       "user_id": "user-14",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк у прудов Радуга",
       "about": {
@@ -410,7 +448,9 @@
     {
       "id": "place-21",
       "user_id": "user-15",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Сокольники: Путяевские пруды",
       "about": {
@@ -427,7 +467,9 @@
     {
       "id": "place-22",
       "user_id": "user-16",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Останкино",
       "about": {
@@ -444,7 +486,9 @@
     {
       "id": "place-23",
       "user_id": "user-17",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "ВДНХ: парковая территория",
       "about": {
@@ -461,7 +505,9 @@
     {
       "id": "place-24",
       "user_id": "user-18",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Главный ботанический сад",
       "about": {
@@ -478,7 +524,9 @@
     {
       "id": "place-25",
       "user_id": "user-19",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Акведук",
       "about": {
@@ -495,7 +543,9 @@
     {
       "id": "place-26",
       "user_id": "user-20",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Яуза у Медведкова",
       "about": {
@@ -512,7 +562,9 @@
     {
       "id": "place-27",
       "user_id": "user-21",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Усадьба Свиблово",
       "about": {
@@ -529,7 +581,9 @@
     {
       "id": "place-28",
       "user_id": "user-22",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Сад Будущего",
       "about": {
@@ -546,7 +600,9 @@
     {
       "id": "place-29",
       "user_id": "user-23",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Лосиный Остров: Абрамцевская просека",
       "about": {
@@ -563,7 +619,9 @@
     {
       "id": "place-30",
       "user_id": "user-24",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Лианозовский парк",
       "about": {
@@ -580,7 +638,9 @@
     {
       "id": "place-31",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк усадьбы Алтуфьево",
       "about": {
@@ -597,7 +657,9 @@
     {
       "id": "place-32",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Северные Дубки",
       "about": {
@@ -614,7 +676,9 @@
     {
       "id": "place-33",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Лианозовский лесопитомник",
       "about": {
@@ -631,7 +695,9 @@
     {
       "id": "place-34",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Долгие пруды",
       "about": {
@@ -648,7 +714,9 @@
     {
       "id": "place-35",
       "user_id": "user-5",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Гончаровский парк",
       "about": {
@@ -665,7 +733,9 @@
     {
       "id": "place-36",
       "user_id": "user-6",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Дубки в Тимирязевском районе",
       "about": {
@@ -682,7 +752,9 @@
     {
       "id": "place-37",
       "user_id": "user-7",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Тимирязевский лесопарк",
       "about": {
@@ -699,7 +771,9 @@
     {
       "id": "place-38",
       "user_id": "user-8",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк усадьбы Михалково",
       "about": {
@@ -716,7 +790,9 @@
     {
       "id": "place-39",
       "user_id": "user-9",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк Дружбы",
       "about": {
@@ -733,7 +809,9 @@
     {
       "id": "place-40",
       "user_id": "user-10",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Северного речного вокзала",
       "about": {
@@ -750,7 +828,9 @@
     {
       "id": "place-41",
       "user_id": "user-11",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Левобережный в Москве",
       "about": {
@@ -767,7 +847,9 @@
     {
       "id": "place-42",
       "user_id": "user-12",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Ангарские пруды",
       "about": {
@@ -784,7 +866,9 @@
     {
       "id": "place-43",
       "user_id": "user-13",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк имени Святослава Фёдорова",
       "about": {
@@ -801,7 +885,9 @@
     {
       "id": "place-44",
       "user_id": "user-14",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ходынское поле: центральные аллеи",
       "about": {
@@ -818,7 +904,9 @@
     {
       "id": "place-45",
       "user_id": "user-15",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Берёзовая роща на Ходынке",
       "about": {
@@ -835,7 +923,9 @@
     {
       "id": "place-46",
       "user_id": "user-16",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Петровский парк",
       "about": {
@@ -852,7 +942,9 @@
     {
       "id": "place-47",
       "user_id": "user-17",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Серебряный бор",
       "about": {
@@ -869,7 +961,9 @@
     {
       "id": "place-48",
       "user_id": "user-18",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Строгинская пойма",
       "about": {
@@ -886,7 +980,9 @@
     {
       "id": "place-49",
       "user_id": "user-19",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Щукинский полуостров",
       "about": {
@@ -903,7 +999,9 @@
     {
       "id": "place-50",
       "user_id": "user-20",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Покровское-Стрешнево",
       "about": {
@@ -920,7 +1018,9 @@
     {
       "id": "place-51",
       "user_id": "user-21",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ландшафтный парк Митино",
       "about": {
@@ -937,7 +1037,9 @@
     {
       "id": "place-52",
       "user_id": "user-22",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Сходненский ковш",
       "about": {
@@ -954,7 +1056,9 @@
     {
       "id": "place-53",
       "user_id": "user-23",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Северное Тушино",
       "about": {
@@ -971,7 +1075,9 @@
     {
       "id": "place-54",
       "user_id": "user-24",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Природный парк Тушинский",
       "about": {
@@ -988,7 +1094,9 @@
     {
       "id": "place-55",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Фили",
       "about": {
@@ -1005,7 +1113,9 @@
     {
       "id": "place-56",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Суворовский парк",
       "about": {
@@ -1022,7 +1132,9 @@
     {
       "id": "place-57",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Крылатские холмы",
       "about": {
@@ -1039,7 +1151,9 @@
     {
       "id": "place-58",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Велотрек Крылатское",
       "about": {
@@ -1056,7 +1170,9 @@
     {
       "id": "place-59",
       "user_id": "user-5",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Мещерский парк",
       "about": {
@@ -1073,7 +1189,9 @@
     {
       "id": "place-60",
       "user_id": "user-6",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Олимпийской деревни",
       "about": {
@@ -1090,7 +1208,9 @@
     {
       "id": "place-61",
       "user_id": "user-7",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк 50-летия Октября",
       "about": {
@@ -1107,7 +1227,9 @@
     {
       "id": "place-62",
       "user_id": "user-8",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Тропарёвский лесопарк",
       "about": {
@@ -1124,7 +1246,9 @@
     {
       "id": "place-63",
       "user_id": "user-9",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ландшафтный заказник Тёплый Стан",
       "about": {
@@ -1141,7 +1265,9 @@
     {
       "id": "place-64",
       "user_id": "user-10",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Битцевский лес у Ясенева",
       "about": {
@@ -1158,7 +1284,9 @@
     {
       "id": "place-65",
       "user_id": "user-11",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ясеневские пруды",
       "about": {
@@ -1175,7 +1303,9 @@
     {
       "id": "place-66",
       "user_id": "user-12",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Воронцовский парк",
       "about": {
@@ -1192,7 +1322,9 @@
     {
       "id": "place-67",
       "user_id": "user-13",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк имени Юрия Лужкова",
       "about": {
@@ -1209,7 +1341,9 @@
     {
       "id": "place-68",
       "user_id": "user-14",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Борисовские пруды",
       "about": {
@@ -1226,7 +1360,9 @@
     {
       "id": "place-69",
       "user_id": "user-15",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Братеевский каскадный парк",
       "about": {
@@ -1243,7 +1379,9 @@
     {
       "id": "place-70",
       "user_id": "user-16",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Братеевская пойма",
       "about": {
@@ -1260,7 +1398,9 @@
     {
       "id": "place-71",
       "user_id": "user-17",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк 850-летия Москвы",
       "about": {
@@ -1277,7 +1417,9 @@
     {
       "id": "place-72",
       "user_id": "user-18",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Дюссельдорфский парк",
       "about": {
@@ -1294,7 +1436,9 @@
     {
       "id": "place-73",
       "user_id": "user-19",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Люблинская набережная",
       "about": {
@@ -1311,7 +1455,9 @@
     {
       "id": "place-74",
       "user_id": "user-20",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Печатники",
       "about": {
@@ -1328,7 +1474,9 @@
     {
       "id": "place-75",
       "user_id": "user-21",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Кожуховские пруды",
       "about": {
@@ -1345,7 +1493,9 @@
     {
       "id": "place-76",
       "user_id": "user-22",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Косинский природный парк",
       "about": {
@@ -1362,7 +1512,9 @@
     {
       "id": "place-77",
       "user_id": "user-23",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Красная Пресня",
       "about": {
@@ -1379,7 +1531,9 @@
     {
       "id": "place-78",
       "user_id": "user-24",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Красногвардейские пруды",
       "about": {
@@ -1396,7 +1550,9 @@
     {
       "id": "place-79",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Сад Эрмитаж",
       "about": {
@@ -1413,7 +1569,9 @@
     {
       "id": "place-80",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Сад имени Баумана",
       "about": {
@@ -1430,7 +1588,9 @@
     {
       "id": "place-81",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "BigWall Sport: Динамо",
       "about": {
@@ -1447,7 +1607,9 @@
     {
       "id": "place-82",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "BigWall Sport: Гавань",
       "about": {
@@ -1464,7 +1626,9 @@
     {
       "id": "place-83",
       "user_id": "user-5",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "BigWall Sport: Ривьера",
       "about": {
@@ -1481,7 +1645,9 @@
     {
       "id": "place-84",
       "user_id": "user-6",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "BigWall Sport: Лужники",
       "about": {
@@ -1498,7 +1664,9 @@
     {
       "id": "place-85",
       "user_id": "user-7",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "Скалодром Limestone",
       "about": {
@@ -1515,7 +1683,9 @@
     {
       "id": "place-86",
       "user_id": "user-8",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "climbing",
       "name": "Центр скалолазания ЦСКА",
       "about": {
@@ -1532,7 +1702,9 @@
     {
       "id": "place-87",
       "user_id": "user-9",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Малевича",
       "about": {
@@ -1549,7 +1721,9 @@
     {
       "id": "place-88",
       "user_id": "user-10",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк Раздолье",
       "about": {
@@ -1566,7 +1740,9 @@
     {
       "id": "place-89",
       "user_id": "user-11",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк имени Ларисы Лазутиной",
       "about": {
@@ -1583,7 +1759,9 @@
     {
       "id": "place-90",
       "user_id": "user-12",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Подушкинский лес",
       "about": {
@@ -1600,7 +1778,9 @@
     {
       "id": "place-91",
       "user_id": "user-13",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ромашковский лес",
       "about": {
@@ -1617,7 +1797,9 @@
     {
       "id": "place-92",
       "user_id": "user-14",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Пехорка",
       "about": {
@@ -1634,7 +1816,9 @@
     {
       "id": "place-93",
       "user_id": "user-15",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Кучинский лесопарк",
       "about": {
@@ -1651,7 +1835,9 @@
     {
       "id": "place-94",
       "user_id": "user-16",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк Липовая аллея",
       "about": {
@@ -1668,7 +1854,9 @@
     {
       "id": "place-95",
       "user_id": "user-17",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Фабричный пруд в Реутове",
       "about": {
@@ -1685,7 +1873,9 @@
     {
       "id": "place-96",
       "user_id": "user-18",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Наташинский парк",
       "about": {
@@ -1702,7 +1892,9 @@
     {
       "id": "place-97",
       "user_id": "user-19",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк Сказка в Томилине",
       "about": {
@@ -1719,7 +1911,9 @@
     {
       "id": "place-98",
       "user_id": "user-20",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Малаховский парк",
       "about": {
@@ -1736,7 +1930,9 @@
     {
       "id": "place-99",
       "user_id": "user-21",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Мира в Мытищах",
       "about": {
@@ -1753,7 +1949,9 @@
     {
       "id": "place-100",
       "user_id": "user-22",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Пироговский лесопарк",
       "about": {
@@ -1770,7 +1968,9 @@
     {
       "id": "place-101",
       "user_id": "user-23",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Челюскинский лес",
       "about": {
@@ -1787,7 +1987,9 @@
     {
       "id": "place-102",
       "user_id": "user-24",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Костино",
       "about": {
@@ -1804,7 +2006,9 @@
     {
       "id": "place-103",
       "user_id": "user-1",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Центральный городской парк Королёва",
       "about": {
@@ -1821,7 +2025,9 @@
     {
       "id": "place-104",
       "user_id": "user-2",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Набережная Серебрянки в Пушкине",
       "about": {
@@ -1838,7 +2044,9 @@
     {
       "id": "place-105",
       "user_id": "user-3",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Центральный парк Пушкино",
       "about": {
@@ -1855,7 +2063,9 @@
     {
       "id": "place-106",
       "user_id": "user-4",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Берёзовая роща в Сергиевом Посаде",
       "about": {
@@ -1872,7 +2082,9 @@
     {
       "id": "place-107",
       "user_id": "user-5",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Скитские пруды",
       "about": {
@@ -1889,7 +2101,9 @@
     {
       "id": "place-108",
       "user_id": "user-6",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Сестрорецкий парк",
       "about": {
@@ -1906,7 +2120,9 @@
     {
       "id": "place-109",
       "user_id": "user-7",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Набережная озера Сенеж",
       "about": {
@@ -1923,7 +2139,9 @@
     {
       "id": "place-110",
       "user_id": "user-8",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк культуры и отдыха имени Льва Толстого",
       "about": {
@@ -1940,7 +2158,9 @@
     {
       "id": "place-111",
       "user_id": "user-9",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Дубки в Химках",
       "about": {
@@ -1957,7 +2177,9 @@
     {
       "id": "place-112",
       "user_id": "user-10",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Центральный парк Ногинска",
       "about": {
@@ -1974,7 +2196,9 @@
     {
       "id": "place-113",
       "user_id": "user-11",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Городской парк Красногорска",
       "about": {
@@ -1991,7 +2215,9 @@
     {
       "id": "place-114",
       "user_id": "user-12",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Ивановские пруды",
       "about": {
@@ -2008,7 +2234,9 @@
     {
       "id": "place-115",
       "user_id": "user-13",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк усадьбы Знаменское-Губайлово",
       "about": {
@@ -2025,7 +2253,9 @@
     {
       "id": "place-116",
       "user_id": "user-14",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Губайловский лесопарк",
       "about": {
@@ -2042,7 +2272,9 @@
     {
       "id": "place-117",
       "user_id": "user-15",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Набережная Павшинской поймы",
       "about": {
@@ -2059,7 +2291,9 @@
     {
       "id": "place-118",
       "user_id": "user-16",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк имени Виктора Талалихина",
       "about": {
@@ -2076,7 +2310,9 @@
     {
       "id": "place-119",
       "user_id": "user-17",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Дубровицы: берег Пахры",
       "about": {
@@ -2093,7 +2329,9 @@
     {
       "id": "place-120",
       "user_id": "user-18",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк Глухово",
       "about": {
@@ -2110,7 +2348,9 @@
     {
       "id": "place-121",
       "user_id": "user-19",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Раменский городской парк",
       "about": {
@@ -2127,7 +2367,9 @@
     {
       "id": "place-122",
       "user_id": "user-20",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "workout",
       "name": "Парк культуры и отдыха Жуковского",
       "about": {
@@ -2144,7 +2386,9 @@
     {
       "id": "place-123",
       "user_id": "user-21",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "cycling",
       "name": "Парк Мира в Коломне",
       "about": {
@@ -2161,7 +2405,9 @@
     {
       "id": "place-124",
       "user_id": "user-22",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Питомник в Серпухове",
       "about": {
@@ -2178,7 +2424,9 @@
     {
       "id": "place-125",
       "user_id": "user-23",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Парк имени Воровского",
       "about": {
@@ -2195,7 +2443,9 @@
     {
       "id": "place-126",
       "user_id": "user-24",
-      "publishState": { "status": "PUBLISHED" },
+      "publishState": {
+        "status": "PUBLISHED"
+      },
       "category": "running",
       "name": "Городской парк Истры",
       "about": {
