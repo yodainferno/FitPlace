@@ -7,7 +7,23 @@ const server = jsonServer.create();
 
 const router = jsonServer.router(path.resolve(__dirname, 'db.json'));
 
-server.use(jsonServer.defaults({}));
+server.use(jsonServer.defaults({ logger: false }));
+
+let requestCount = 0;
+server.use((req, res, next) => {
+  const requestId = ++requestCount;
+  const startedAt = Date.now();
+  const request = `${req.method} ${req.originalUrl}`;
+
+  console.log(`[API #${requestId}] START ${request}`);
+  res.on('finish', () => {
+    console.log(
+      `[API #${requestId}] END ${request} → ${res.statusCode} (${Date.now() - startedAt}ms)`,
+    );
+  });
+  next();
+});
+
 server.use(jsonServer.bodyParser);
 
 // Нужно для небольшой задержки, чтобы запрос проходил не мгновенно, имитация реального апи

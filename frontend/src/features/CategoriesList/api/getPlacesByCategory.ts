@@ -21,5 +21,7 @@ export async function getPlacesByCategory(
       return url;
     },
     checkResponseSchema: checkPublishedPlacesSchema,
+    revalidate: 300,
+    tags: ['places'],
   });
 }

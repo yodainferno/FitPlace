@@ -15,5 +15,7 @@ export async function getAllPlaces(): Promise<LoadState<PublishedPlace[]>> {
       return url;
     },
     checkResponseSchema: checkPublishedPlacesSchema,
+    revalidate: 300,
+    tags: ['places'],
   });
 }

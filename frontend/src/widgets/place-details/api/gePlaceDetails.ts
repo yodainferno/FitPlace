@@ -15,5 +15,7 @@ export async function gePlaceDetails(
   return requestJson({
     path: `/places/${encodeURIComponent(id)}`,
     checkResponseSchema: checkPlaceDetailSchema,
+    revalidate: 300,
+    tags: [`place:${id}`],
   });
 }

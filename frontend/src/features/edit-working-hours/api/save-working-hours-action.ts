@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 
 import { updateWorkingHours } from '@/src/features/edit-working-hours/api/update-working-hours';
 import {
@@ -38,7 +38,11 @@ export async function saveWorkingHoursAction(
     };
   }
 
-  revalidatePath('/places', 'layout');
+  // revalidatePath('/places', 'layout');
   revalidatePath('/categories/[category]', 'page');
+
+  updateTag(`place:${id}`);
+  updateTag('places');
+
   return { status: 'success', message: 'Изменения сохранены' };
 }
