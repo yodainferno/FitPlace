@@ -1,24 +1,11 @@
 'use client';
 
 import { useActionState, useId, useState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { SubmitButton } from '@/src/shared/ui/submit-button';
 import { savePlaceAction } from '../api/save-place-action';
 import { initialEditPlaceState } from '../model/edit-place-schema';
 
 type EditPlaceFormProps = { id: string; name: string; description: string };
-
-function SaveButton() {
-  const { pending } = useFormStatus();
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      {pending ? 'Сохраняем…' : 'Сохранить'}
-    </button>
-  );
-}
 
 export function EditPlaceForm({ id, name, description }: EditPlaceFormProps) {
   const [state, formAction, isPending] = useActionState(
@@ -89,7 +76,7 @@ export function EditPlaceForm({ id, name, description }: EditPlaceFormProps) {
           {state.message}
         </p>
       ) : null}
-      <SaveButton />
+      <SubmitButton />
     </form>
   );
 }

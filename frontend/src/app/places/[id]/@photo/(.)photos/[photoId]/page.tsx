@@ -19,7 +19,6 @@ export default async function PhotoViewPage({
   if (result.data.placeId !== placeId) notFound();
   return (
     <PhotoModal>
-      dialog
       <PhotoFigure photo={result.data} />
     </PhotoModal>
   );

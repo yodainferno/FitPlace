@@ -1,6 +1,6 @@
 import { getPlacesByCategory } from '../api/getPlacesByCategory';
 import { AlertCircle } from 'lucide-react';
-import { PlaceCard, PlaceOnMap } from '@/src/entities/place';
+import { PlaceCard } from '@/src/entities/place';
 import { getCategoryById } from '@/src/entities/category';
 import { notFound } from 'next/navigation';
 
@@ -44,7 +44,7 @@ export async function CategoriesList({
   return (
     <>
       {places.map((place) => (
-        <PlaceCard key={place.id} place={place as PlaceOnMap} />
+        <PlaceCard key={place.id} place={place} />
       ))}
     </>
   );
