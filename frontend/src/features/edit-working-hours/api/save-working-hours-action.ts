@@ -2,11 +2,11 @@
 
 import { revalidatePath, updateTag } from 'next/cache';
 
-import { updateWorkingHours } from '@/src/features/edit-working-hours/api/update-working-hours';
+import { updateWorkingHours } from './update-working-hours';
 import {
   editWorkingHoursSchema,
-  EditWorkingHoursState,
-} from '@/src/features/edit-working-hours/model/working-hours-schema';
+  type EditWorkingHoursState,
+} from '../model/working-hours-schema';
 
 export async function saveWorkingHoursAction(
   _previousState: EditWorkingHoursState,
@@ -38,7 +38,6 @@ export async function saveWorkingHoursAction(
     };
   }
 
-  // revalidatePath('/places', 'layout');
   revalidatePath('/categories/[category]', 'page');
 
   updateTag(`place:${id}`);

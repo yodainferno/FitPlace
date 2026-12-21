@@ -2,12 +2,16 @@ import 'server-only';
 
 import { requestJson } from '@/src/shared/api';
 import { type LoadState, createErrorState } from '@/src/shared/model';
-import { checkPublishedPlacesSchema, type Place } from '@/src/entities/place';
+import {
+  checkPublishedPlacesSchema,
+  type Place,
+  type PublishedPlace,
+} from '@/src/entities/place';
 
 export async function getPlacesByCategory(
   category: Place['category'],
   query: string,
-): Promise<LoadState<Place[]>> {
+): Promise<LoadState<PublishedPlace[]>> {
   if (!category) {
     return createErrorState({ meta: 'No category provided' });
   }

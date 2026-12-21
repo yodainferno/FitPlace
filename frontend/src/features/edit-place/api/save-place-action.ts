@@ -38,7 +38,6 @@ export async function savePlaceAction(
     };
   }
 
-  // revalidatePath('/places', 'layout');
   revalidatePath('/categories/[category]', 'page');
 
   updateTag(`place:${id}`);

@@ -1,24 +1,11 @@
 'use client';
 
 import { useActionState, useId, useState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { SubmitButton } from '@/src/shared/ui/submit-button';
 import { saveWorkingHoursAction } from '../api/save-working-hours-action';
 import { initialEditWorkingHoursState } from '../model/working-hours-schema';
 
 type EditWorkingHoursFormProps = { id: string; workingHours: string };
-
-function SaveButton() {
-  const { pending } = useFormStatus();
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      {pending ? 'Сохраняем…' : 'Сохранить'}
-    </button>
-  );
-}
 
 export function EditWorkingHoursForm({
   id,
@@ -35,7 +22,7 @@ export function EditWorkingHoursForm({
   return (
     <form
       action={formAction}
-      aria-label="Редактирование места"
+      aria-label="Редактирование часов работы"
       aria-busy={isPending}
       className="space-y-4"
     >
@@ -70,7 +57,7 @@ export function EditWorkingHoursForm({
           {state.message}
         </p>
       ) : null}
-      <SaveButton />
+      <SubmitButton />
     </form>
   );
 }

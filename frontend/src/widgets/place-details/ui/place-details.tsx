@@ -10,8 +10,8 @@ import {
   PlaceRecommendationBadge,
   type Place,
 } from '@/src/entities/place';
-import { gePlaceDetails } from '../api/gePlaceDetails';
-import { PlaceDetailsReviews } from '@/src/widgets/place-details/ui/place-details-reviews';
+import { getPlaceDetails } from '../api/get-place-details';
+import { PlaceDetailsReviews } from './place-details-reviews';
 import { Suspense } from 'react';
 import { getPlaceReviews } from '@/src/entities/review';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -24,7 +24,7 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
   const photosResponsePromise = getPlacePhotos(id, 1);
 
-  const response = await gePlaceDetails(id);
+  const response = await getPlaceDetails(id);
 
   if (response.state !== 'success') {
     return (
@@ -63,7 +63,7 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
       <section aria-label="Фотографии места">
         <Suspense fallback={<p>Загружаем фотографии…</p>}>
           <ErrorBoundary
-            fallback={<p role="alert">Не удалось загрузить фотографии ((</p>}
+            fallback={<p role="alert">Не удалось загрузить фотографии.</p>}
           >
             <PlaceDetailsPhotos
               placeId={id}
@@ -137,7 +137,7 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
         <h2 className="text-base font-semibold">Отзывы</h2>
         <Suspense fallback={<p>Загружаем отзывы…</p>}>
           <ErrorBoundary
-            fallback={<p role="alert">Не удалось загрузить отзывы ((</p>}
+            fallback={<p role="alert">Не удалось загрузить отзывы.</p>}
           >
             <PlaceDetailsReviews placeReviewsPromise={reviewsResponsePromise} />
           </ErrorBoundary>

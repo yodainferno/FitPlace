@@ -1,5 +1,18 @@
-import { type LoadState, createSuccessState } from '@/src/shared/model';
-import { createErrorState } from '@/src/shared/model/load-state';
+import {
+  type LoadState,
+  createSuccessState,
+  createErrorState,
+} from '@/src/shared/model';
+
+type RequestJsonOptions<T> = {
+  path: string;
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  body?: unknown;
+  modifyUrl?: (url: URL) => URL;
+  checkResponseSchema: (data: unknown) => T;
+  revalidate?: number;
+  tags?: string[];
+};
 
 export async function requestJson<T>({
   path,
@@ -9,26 +22,15 @@ export async function requestJson<T>({
   checkResponseSchema,
   revalidate,
   tags,
-}: {
-  path: string;
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-  body?: unknown;
-  modifyUrl?: (url: URL) => URL;
-  checkResponseSchema: (data: unknown) => T;
-  revalidate?: number;
-  tags?: string[];
-}): Promise<LoadState<T>> {
+}: RequestJsonOptions<T>): Promise<LoadState<T>> {
   try {
-    // получение и проверка baseUrl
     const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_URL;
     if (!baseUrl) {
       throw new Error('NEXT_PUBLIC_MOCK_API_URL is not configured');
     }
 
-    // заполнение Url
     const url = modifyUrl(new URL(`${baseUrl}${path}`));
 
-    // запрос
     const response = await fetch(url, {
       method,
       headers:
@@ -36,18 +38,16 @@ export async function requestJson<T>({
       body: body !== undefined ? JSON.stringify(body) : undefined,
       cache: revalidate ? undefined : 'no-store',
       next: {
-        revalidate: revalidate,
-        tags: tags,
+        revalidate,
+        tags,
       },
       signal: AbortSignal.timeout(10_000),
     });
 
-    // проверка на ошибку
     if (!response.ok) {
       return createErrorState({ status: response.status });
     }
 
-    // если нет ошибки - success возврат
     const data: unknown = await response.json();
 
     return createSuccessState(checkResponseSchema(data));
