@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useId, useRef } from 'react';
-import { LayoutDashboard, LogIn, Map, Plus, X } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
+import { LayoutDashboard, LogIn, LogOut, Map, Plus, X } from 'lucide-react';
+import { authClient } from '@/src/shared/lib/auth-client';
 import { cn } from '@/src/shared/lib';
 import { IconButton } from '@/src/shared/ui/IconButton';
 
@@ -15,6 +16,22 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { data: session, isPending } = authClient.useSession();
+  const [leaving, setLeaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function signOut() {
+    setLeaving(true);
+    setFailed(false);
+    try {
+      const { error } = await authClient.signOut();
+      setFailed(Boolean(error));
+    } catch {
+      setFailed(true);
+    } finally {
+      setLeaving(false);
+    }
+  }
   const addDialogRef = useRef<HTMLDialogElement>(null);
   const addTitleId = useId();
 
@@ -73,19 +90,41 @@ export function SiteHeader() {
           <Plus size={17} aria-hidden="true" />
           <span className="hidden map:inline">Добавить место</span>
         </button>
-        <Link
-          href="/auth"
-          aria-label="Войти"
-          title="Войти"
-          aria-current={pathname === '/auth' ? 'page' : undefined}
-          className={cn(
-            'inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded-md px-2 text-[13px] font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary map:px-3',
-            pathname === '/auth' && 'bg-primary/10 text-primary',
-          )}
-        >
-          <LogIn size={17} aria-hidden="true" />
-          <span className="hidden map:inline">Войти</span>
-        </Link>
+        {isPending ? null : session ? (
+          <>
+            <span className="max-w-28 truncate text-sm map:max-w-48">
+              {session.user.name}
+            </span>
+            <button
+              type="button"
+              onClick={signOut}
+              disabled={leaving}
+              aria-label="Выйти"
+              title="Выйти"
+              className="inline-flex min-h-9 items-center gap-2 rounded-md px-2 text-[13px] font-semibold hover:bg-surface disabled:opacity-50"
+            >
+              <LogOut size={17} aria-hidden="true" />
+              <span className="hidden map:inline">
+                {leaving ? 'Выходим…' : 'Выйти'}
+              </span>
+            </button>
+            {failed && <span role="alert">Не удалось выйти</span>}
+          </>
+        ) : (
+          <Link
+            href="/auth"
+            aria-label="Войти"
+            title="Войти"
+            aria-current={pathname === '/auth' ? 'page' : undefined}
+            className={cn(
+              'inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded-md px-2 text-[13px] font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary map:px-3',
+              pathname === '/auth' && 'bg-primary/10 text-primary',
+            )}
+          >
+            <LogIn size={17} aria-hidden="true" />
+            <span className="hidden map:inline">Войти</span>
+          </Link>
+        )}
       </div>
       <dialog
         ref={addDialogRef}
