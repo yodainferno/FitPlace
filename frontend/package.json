@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "auth:setup": "tsx scripts/auth-setup.ts",
+    "auth:migrate": "tsx scripts/auth-migrate.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -19,6 +21,8 @@
   "dependencies": {
     "@radix-ui/react-slider": "1.6.1",
     "axios": "^1.20.0",
+    "better-auth": "1.7.31",
+    "better-sqlite3": "13.2.0",
     "clsx": "2.1.1",
     "lucide-react": "^1.49.0",
     "mapbox-gl": "^3.35.0",
@@ -34,6 +38,7 @@
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -43,6 +48,7 @@
     "prettier": "3.10.1",
     "steiger": "^0.10.0",
     "tailwindcss": "^4",
+    "tsx": "4.23.16",
     "typescript": "^5"
   },
   "packageManager": "pnpm@9.15.3"
