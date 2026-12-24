@@ -7,7 +7,7 @@ import { authClient } from '@/src/shared/lib/auth-client';
 
 type SignInStatus = 'idle' | 'pending' | 'error' | 'success';
 
-export function SignUpForm() {
+export function SignUpForm({ target }: { target: string }) {
   const [status, setStatus] = useState<SignInStatus>('idle');
   const [message, setMessage] = useState('');
   const messageId = useId();
@@ -54,6 +54,7 @@ export function SignUpForm() {
         return;
       }
       setStatus('success');
+      window.location.replace(target);
       setMessage('Вы создали аккаунт.');
     } catch {
       setStatus('error');
@@ -126,8 +127,8 @@ export function SignUpForm() {
         </p>
       ) : null}
       {status === 'success' ? (
-        <Link href="/places" className="inline-block text-sm text-primary">
-          Открыть карту
+        <Link href={target} className="inline-block text-sm text-primary">
+          Продолжить
         </Link>
       ) : (
         <button
