@@ -7,11 +7,19 @@ import {
   editWorkingHoursSchema,
   type EditWorkingHoursState,
 } from '../model/working-hours-schema';
+import { isModerator } from '@/src/shared/api';
 
 export async function saveWorkingHoursAction(
   _previousState: EditWorkingHoursState,
   formData: FormData,
 ): Promise<EditWorkingHoursState> {
+  if (!(await isModerator())) {
+    return {
+      status: 'error',
+      message: 'Нет доступа',
+    };
+  }
+
   const parsed = editWorkingHoursSchema.safeParse({
     id: formData.get('id'),
     workingHours: formData.get('working-hours'),

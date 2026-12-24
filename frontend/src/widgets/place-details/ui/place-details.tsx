@@ -19,12 +19,16 @@ import { getPlacePhotos } from '@/src/entities/photo';
 import { PlaceDetailsPhotos } from './place-details-photos';
 import { EditPlaceForm } from '@/src/features/edit-place';
 import { EditWorkingHoursForm } from '@/src/features/edit-working-hours';
+import { isModerator } from '@/src/shared/api';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
   const photosResponsePromise = getPlacePhotos(id, 1);
 
-  const response = await getPlaceDetails(id);
+  const [canEdit, response] = await Promise.all([
+    isModerator(),
+    getPlaceDetails(id),
+  ]);
 
   if (response.state !== 'success') {
     return (
@@ -144,20 +148,22 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
         </Suspense>
       </section>
 
-      <section className="space-y-3 border-t border-border pt-5">
-        <h2 className="text-base font-semibold">Редактирование места</h2>
-        <EditPlaceForm
-          key={place.id}
-          id={place.id}
-          name={place.name}
-          description={place.about?.description ?? ''}
-        />
-        <EditWorkingHoursForm
-          key={place.id}
-          id={place.id}
-          workingHours={place.about?.workingHours ?? ''}
-        />
-      </section>
+      {canEdit && (
+        <section className="space-y-3 border-t border-border pt-5">
+          <h2 className="text-base font-semibold">Редактирование места</h2>
+          <EditPlaceForm
+            key={place.id}
+            id={place.id}
+            name={place.name}
+            description={place.about?.description ?? ''}
+          />
+          <EditWorkingHoursForm
+            key={place.id}
+            id={place.id}
+            workingHours={place.about?.workingHours ?? ''}
+          />
+        </section>
+      )}
 
       <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
         ID места: <span className="font-mono">{place.id}</span>
