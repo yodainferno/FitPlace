@@ -36,7 +36,6 @@ export function CategoriesFilter() {
 
   function onInputQueryChange(newValue: string) {
     setInputQuery(newValue);
-    //
     runUrlUpdate(newValue);
   }
 
@@ -56,7 +55,10 @@ export function CategoriesFilter() {
   return (
     <div>
       <input
-        type="text"
+        type="search"
+        aria-label="Поиск мест"
+        placeholder="Поиск по названию или адресу"
+        className="w-full max-w-lg rounded-lg border border-border bg-background px-4 py-3 text-sm focus-visible:outline-primary"
         value={inputQuery}
         onChange={(e) => onInputQueryChange(e.target.value)}
       />

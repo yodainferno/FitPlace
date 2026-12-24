@@ -15,3 +15,4 @@ export {
   checkPlaceDetailSchema,
 } from './model/types/placeSchema';
 export type { PublishedPlace } from './model/types/placeSchema';
+export { PlaceCatalogCard } from './ui/place-catalog-card';
