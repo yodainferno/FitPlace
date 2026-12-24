@@ -1,9 +1,6 @@
-import { auth } from '@/src/shared/lib/auth';
-import { headers } from 'next/headers';
+import { getSession } from '@/src/shared/lib/auth';
 
 export async function isModerator() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getSession();
   return session?.user.role === 'moderator';
 }
