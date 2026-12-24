@@ -1,3 +1,4 @@
+import { Skeleton } from '@/src/shared/ui/skeleton';
 export function PlacesExplorerLoading() {
   return (
     <main
@@ -9,12 +10,9 @@ export function PlacesExplorerLoading() {
         <div className="flex items-center border-b border-border p-4">
           <h1 className="text-base font-semibold">Места для открытий</h1>
         </div>
-        <p
-          className="px-4 py-6 text-[13px] text-muted-foreground"
-          role="status"
-        >
-          Загружаем места...
-        </p>
+        <div className="px-4">
+          <Skeleton label="Загружаем места" />
+        </div>
       </div>
     </main>
   );

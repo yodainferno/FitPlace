@@ -6,11 +6,19 @@ import {
   editPlaceSchema,
   type EditPlaceState,
 } from '../model/edit-place-schema';
+import { isModerator } from '@/src/shared/api';
 
 export async function savePlaceAction(
   _previousState: EditPlaceState,
   formData: FormData,
 ): Promise<EditPlaceState> {
+  if (!(await isModerator())) {
+    return {
+      status: 'error',
+      message: 'Нет доступа',
+    };
+  }
+
   const parsed = editPlaceSchema.safeParse({
     id: formData.get('id'),
     name: formData.get('name'),

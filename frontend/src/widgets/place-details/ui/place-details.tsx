@@ -1,3 +1,4 @@
+import { Skeleton } from '@/src/shared/ui/skeleton';
 import {
   AlertCircle,
   Clock3,
@@ -19,12 +20,16 @@ import { getPlacePhotos } from '@/src/entities/photo';
 import { PlaceDetailsPhotos } from './place-details-photos';
 import { EditPlaceForm } from '@/src/features/edit-place';
 import { EditWorkingHoursForm } from '@/src/features/edit-working-hours';
+import { isModerator } from '@/src/shared/api';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
   const photosResponsePromise = getPlacePhotos(id, 1);
 
-  const response = await getPlaceDetails(id);
+  const [canEdit, response] = await Promise.all([
+    isModerator(),
+    getPlaceDetails(id),
+  ]);
 
   if (response.state !== 'success') {
     return (
@@ -61,7 +66,7 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
       </header>
 
       <section aria-label="Фотографии места">
-        <Suspense fallback={<p>Загружаем фотографии…</p>}>
+        <Suspense fallback={<Skeleton label="Загружаем фотографии…" />}>
           <ErrorBoundary
             fallback={<p role="alert">Не удалось загрузить фотографии.</p>}
           >
@@ -135,7 +140,7 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
         className="space-y-3 border-t border-border pt-5"
       >
         <h2 className="text-base font-semibold">Отзывы</h2>
-        <Suspense fallback={<p>Загружаем отзывы…</p>}>
+        <Suspense fallback={<Skeleton label="Загружаем отзывы…" />}>
           <ErrorBoundary
             fallback={<p role="alert">Не удалось загрузить отзывы.</p>}
           >
@@ -144,20 +149,26 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
         </Suspense>
       </section>
 
-      <section className="space-y-3 border-t border-border pt-5">
-        <h2 className="text-base font-semibold">Редактирование места</h2>
-        <EditPlaceForm
-          key={place.id}
-          id={place.id}
-          name={place.name}
-          description={place.about?.description ?? ''}
-        />
-        <EditWorkingHoursForm
-          key={place.id}
-          id={place.id}
-          workingHours={place.about?.workingHours ?? ''}
-        />
-      </section>
+      {canEdit && (
+        <details className="space-y-4 rounded-lg border border-border p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-primary">
+            Редактировать место
+          </summary>
+          <div id="edit-place" className="space-y-5">
+            <EditPlaceForm
+              key={place.id}
+              id={place.id}
+              name={place.name}
+              description={place.about?.description ?? ''}
+            />
+            <EditWorkingHoursForm
+              key={place.id}
+              id={place.id}
+              workingHours={place.about?.workingHours ?? ''}
+            />
+          </div>
+        </details>
+      )}
 
       <footer className="border-t border-border pt-4 text-xs text-muted-foreground">
         ID места: <span className="font-mono">{place.id}</span>

@@ -128,7 +128,9 @@ export function PlacesExplorerClient({
               <h1 className="text-base leading-snug font-semibold wrap-anywhere">
                 Места для открытий
               </h1>
-              <p className="mt-1 text-xs text-muted-foreground">Москва</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Москва и область
+              </p>
             </div>
             <IconButton
               label="Скрыть список мест"
