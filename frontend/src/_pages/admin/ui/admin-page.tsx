@@ -133,7 +133,11 @@ export async function AdminPage({ searchParams }: PageProps<'/admin'>) {
                       {p.publishState.status === 'PUBLISHED' && (
                         <Link
                           prefetch={false}
-                          href={'/places/' + encodeURIComponent(p.id)}
+                          href={
+                            '/places/' +
+                            encodeURIComponent(p.id) +
+                            '#edit-place'
+                          }
                           className="inline-flex items-center gap-2 text-primary hover:underline"
                         >
                           <Pencil size={14} />

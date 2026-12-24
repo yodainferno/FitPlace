@@ -1,3 +1,4 @@
+import { Skeleton } from '@/src/shared/ui/skeleton';
 export default function PlaceDetailsLoading() {
-  return <p role="status">Загружаем место…</p>;
+  return <Skeleton label="Загружаем место…" />;
 }
