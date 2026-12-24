@@ -43,5 +43,8 @@ jobs:
       - name: Check formatting, lint, FSD and TypeScript
         run: pnpm check:all
 
+      - name: Generate temporary auth environment for CI
+        run: pnpm -C frontend auth:setup
+
       - name: Build frontend
         run: pnpm --filter fitplace build
