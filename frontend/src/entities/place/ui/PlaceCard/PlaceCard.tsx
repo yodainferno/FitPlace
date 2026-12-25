@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { ChevronRight, MapPin } from 'lucide-react';
 import { cn } from '@/src/shared/lib';
 import { getPlaceCategoryLabel } from '../../model/place-labels';
@@ -8,22 +9,27 @@ import { PlaceRecommendationBadge } from '../PlaceRecommendationBadge/PlaceRecom
 
 type PlaceCardProps = {
   place: PlaceOnMap;
+  highlight: boolean;
   onClick?: (place: PlaceOnMap) => void;
 };
 
-export function PlaceCard({ place, onClick }: PlaceCardProps) {
+export const PlaceCard = memo(function PlaceCard({
+  place,
+  highlight,
+  onClick,
+}: PlaceCardProps) {
   return (
     <button
       type="button"
       className={cn(
         'flex w-full flex-col gap-1.5 border-0 border-b border-l-[3px] border-b-border bg-background px-3.5 py-3 text-left text-foreground',
         'focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-primary',
-        place.highlight
+        highlight
           ? 'border-l-secondary bg-secondary/8 hover:bg-secondary/12'
           : 'border-l-transparent hover:bg-surface',
       )}
       aria-haspopup="dialog"
-      aria-pressed={Boolean(place.highlight)}
+      aria-pressed={highlight}
       onClick={(event) => {
         event.currentTarget.focus();
         onClick?.(place);
@@ -49,4 +55,4 @@ export function PlaceCard({ place, onClick }: PlaceCardProps) {
       <PlaceRecommendationBadge value={place.recommendation} />
     </button>
   );
-}
+});

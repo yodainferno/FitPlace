@@ -50,6 +50,7 @@ const POPUP_OFFSET = {
 
 type PlacesMapProps = {
   places: PlaceOnMap[];
+  selectedPlaceId?: PlaceOnMap['id'];
   isSidebarOpen: boolean;
   focusRequest: MapFocusRequest | null;
   viewState: MapViewState | null;
@@ -82,6 +83,7 @@ function getPadding(map: MapRef, isSidebarOpen: boolean) {
 
 export default function PlacesMap({
   places,
+  selectedPlaceId,
   onClickPlace,
   isSidebarOpen,
   focusRequest,
@@ -211,6 +213,7 @@ export default function PlacesMap({
           <PlaceMarker
             key={place.id}
             place={place}
+            highlight={place.id === selectedPlaceId}
             offset={MARKER_OFFSET}
             descriptionId={
               hoveredPlace?.id === place.id ? popoverId : undefined

@@ -35,6 +35,4 @@ export type Place = {
   recommendation?: PlaceRecommendation;
 };
 
-export interface PlaceOnMap extends PublishedPlace {
-  highlight?: boolean;
-}
+export type PlaceOnMap = PublishedPlace;

@@ -2,7 +2,13 @@
 
 import dynamic from 'next/dynamic';
 import { useParams, useRouter } from 'next/navigation';
-import { useDeferredValue, useMemo, useState, useTransition } from 'react';
+import {
+  useCallback,
+  useDeferredValue,
+  useMemo,
+  useState,
+  useTransition,
+} from 'react';
 import {
   AlertCircle,
   ListFilter,
@@ -48,7 +54,7 @@ export function PlacesExplorerClient({
 }: PlacesExplorerClientProps) {
   const router = useRouter();
   const params = useParams();
-  const selectedPlaceId = typeof params.id === 'string' ? params.id : null;
+  const selectedPlaceId = typeof params.id === 'string' ? params.id : undefined;
 
   const [isRefreshing, startTransition] = useTransition();
   const [mapFocusRequest, setMapFocusRequest] =
@@ -80,31 +86,31 @@ export function PlacesExplorerClient({
     () => filterPlaces(places, deferredFilters),
     [places, deferredFilters],
   );
-  const placesOnMap = useMemo<PlaceOnMap[]>(
-    () =>
-      filteredPlaces.map((place) => ({
-        ...place,
-        highlight: place.id === selectedPlaceId,
-      })),
-    [filteredPlaces, selectedPlaceId],
-  );
+
   const hasFilters = Boolean(
     filters.query ||
     filters.category ||
     filters.recommendations.length !== PLACE_RECOMMENDATION_LEVELS.length,
   );
-  const openPlace = (place: PlaceOnMap) => {
-    const url = new URL(window.location.href);
-    url.pathname = `/places/${encodeURIComponent(place.id)}`;
+  const openPlace = useCallback(
+    (place: PlaceOnMap) => {
+      const url = new URL(window.location.href);
+      url.pathname = `/places/${encodeURIComponent(place.id)}`;
 
-    router.push(`${url.pathname}${url.search}`, {
-      scroll: false,
-    });
-  };
-  const openPlaceFromList = (place: PlaceOnMap) => {
-    setMapFocusRequest({ location: place.location, isSidebarOpen });
-    openPlace(place);
-  };
+      router.push(`${url.pathname}${url.search}`, {
+        scroll: false,
+      });
+    },
+    [router],
+  );
+
+  const openPlaceFromList = useCallback(
+    (place: PlaceOnMap) => {
+      setMapFocusRequest({ location: place.location, isSidebarOpen });
+      openPlace(place);
+    },
+    [isSidebarOpen, openPlace],
+  );
 
   return (
     <main
@@ -112,7 +118,8 @@ export function PlacesExplorerClient({
       lang="ru"
     >
       <PlacesMap
-        places={placesOnMap}
+        places={filteredPlaces}
+        selectedPlaceId={selectedPlaceId}
         onClickPlace={openPlace}
         isSidebarOpen={isSidebarOpen}
         focusRequest={mapFocusRequest}
@@ -182,9 +189,13 @@ export function PlacesExplorerClient({
               </div>
             ) : filteredPlaces.length ? (
               <ul aria-label="Список мест">
-                {placesOnMap.map((place) => (
+                {filteredPlaces.map((place) => (
                   <li key={place.id}>
-                    <PlaceCard place={place} onClick={openPlaceFromList} />
+                    <PlaceCard
+                      place={place}
+                      highlight={place.id === selectedPlaceId}
+                      onClick={openPlaceFromList}
+                    />
                   </li>
                 ))}
               </ul>

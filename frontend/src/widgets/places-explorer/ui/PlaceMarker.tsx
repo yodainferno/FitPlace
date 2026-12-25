@@ -12,6 +12,7 @@ import { cn } from '@/src/shared/lib';
 
 type PlaceMarkerProps = {
   place: PlaceOnMap;
+  highlight: boolean;
   descriptionId?: string;
   offset: [number, number];
   onHover: Dispatch<SetStateAction<string | null>>;
@@ -21,6 +22,7 @@ type PlaceMarkerProps = {
 
 export const PlaceMarker = memo(function PlaceMarker({
   place,
+  highlight,
   descriptionId,
   offset,
   onHover,
@@ -33,7 +35,7 @@ export const PlaceMarker = memo(function PlaceMarker({
       longitude={place.location.longitude}
       anchor="center"
       offset={offset}
-      style={place.highlight ? { zIndex: 3 } : undefined}
+      style={highlight ? { zIndex: 3 } : undefined}
       ref={(marker) => {
         // Interaction and accessibility belong to the inner button.
         const element = marker?.getElement();
@@ -47,7 +49,7 @@ export const PlaceMarker = memo(function PlaceMarker({
         data-place-id={place.id}
         aria-label={`Открыть место: ${place.name}. ${getPlaceRecommendationLabel(place.recommendation)}`}
         aria-haspopup="dialog"
-        aria-pressed={Boolean(place.highlight)}
+        aria-pressed={highlight}
         aria-describedby={descriptionId}
         className={cn(
           'flex size-11 items-center justify-center rounded border-0 bg-transparent p-0 drop-shadow-[0_2px_2px_rgb(36_40_43_/_25%)]',
@@ -56,7 +58,7 @@ export const PlaceMarker = memo(function PlaceMarker({
           '[&>span]:origin-[50%_91.666667%] [&>span]:transition-transform motion-reduce:[&>span]:transition-none',
           getPlaceRecommendationMarkerClassName(place.recommendation),
           'hover:brightness-90',
-          place.highlight && '[&>span]:scale-150',
+          highlight && '[&>span]:scale-150',
         )}
         onMouseEnter={() => onHover(place.id)}
         onMouseLeave={() => onClearHover(place.id)}
