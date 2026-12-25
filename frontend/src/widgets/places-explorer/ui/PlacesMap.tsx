@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Map, {
-  Marker,
   NavigationControl,
   Popup,
   type MapRef,
@@ -10,10 +9,7 @@ import Map, {
 import { LngLatBounds, type Popup as MapLibrePopup } from 'maplibre-gl';
 import { RotateCcw } from 'lucide-react';
 import {
-  getPlaceRecommendationLabel,
-  getPlaceRecommendationMarkerClassName,
   PlacePopover,
-  PlaceMapPin,
   PLACE_MAP_PIN_SIZE,
   type PlaceOnMap,
 } from '@/src/entities/place';
@@ -29,6 +25,7 @@ import {
   type MapViewState,
 } from '../model/map-view-state';
 import cls from './PlacesMap.module.css';
+import { PlaceMarker } from './PlaceMarker';
 
 const MARKER_ICON_SIZE = PLACE_MAP_PIN_SIZE;
 
@@ -165,9 +162,9 @@ export default function PlacesMap({
     });
   }
 
-  function clearHover(placeId: string) {
+  const clearHover = useCallback((placeId: string) => {
     setHoveredPlaceId((current) => (current === placeId ? null : current));
-  }
+  }, []);
 
   const noticeClassName = cn(
     'absolute right-4 bottom-10 z-1 flex max-w-[min(22.5rem,calc(100%-2rem))] items-center gap-2 rounded border border-border bg-background px-3.5 py-2.5 text-xs text-muted-foreground',
@@ -211,55 +208,17 @@ export default function PlacesMap({
       >
         <NavigationControl position="top-right" showCompass={false} />
         {places.map((place) => (
-          <Marker
+          <PlaceMarker
             key={place.id}
-            latitude={place.location.latitude}
-            longitude={place.location.longitude}
-            anchor="center"
+            place={place}
             offset={MARKER_OFFSET}
-            style={place.highlight ? { zIndex: 3 } : undefined}
-            ref={(marker) => {
-              // Interaction and accessibility belong to the inner button.
-              const element = marker?.getElement();
-              element?.setAttribute('role', 'presentation');
-              element?.setAttribute('aria-label', '');
-              element?.removeAttribute('tabindex');
-            }}
-          >
-            <button
-              type="button"
-              data-place-id={place.id}
-              aria-label={`Открыть место: ${place.name}. ${getPlaceRecommendationLabel(place.recommendation)}`}
-              aria-haspopup="dialog"
-              aria-pressed={Boolean(place.highlight)}
-              aria-describedby={
-                hoveredPlace?.id === place.id ? popoverId : undefined
-              }
-              className={cn(
-                'flex size-11 items-center justify-center rounded border-0 bg-transparent p-0 drop-shadow-[0_2px_2px_rgb(36_40_43_/_25%)]',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-                // Scale around the SVG tip at (12, 22) in its 24x24 viewBox.
-                '[&>span]:origin-[50%_91.666667%] [&>span]:transition-transform motion-reduce:[&>span]:transition-none',
-                getPlaceRecommendationMarkerClassName(place.recommendation),
-                'hover:brightness-90',
-                place.highlight && '[&>span]:scale-150',
-              )}
-              onMouseEnter={() => setHoveredPlaceId(place.id)}
-              onMouseLeave={() => clearHover(place.id)}
-              onFocus={() => setHoveredPlaceId(place.id)}
-              onBlur={() => clearHover(place.id)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') setHoveredPlaceId(null);
-              }}
-              onClick={(event) => {
-                event.currentTarget.focus();
-                setHoveredPlaceId(null);
-                onClickPlace(place);
-              }}
-            >
-              <PlaceMapPin value={place.recommendation} />
-            </button>
-          </Marker>
+            descriptionId={
+              hoveredPlace?.id === place.id ? popoverId : undefined
+            }
+            onHover={setHoveredPlaceId}
+            onClearHover={clearHover}
+            onClickPlace={onClickPlace}
+          />
         ))}
         {hoveredPlace && (
           <Popup

@@ -86,17 +86,21 @@ export function filterPlaces(
   const query = filters.query.trim().toLocaleLowerCase('ru');
 
   return places.filter((place) => {
-    const text = `${place.name} ${place.location.address}`.toLocaleLowerCase(
-      'ru',
-    );
+    // проверка категории
+    if (filters.category && place.category !== filters.category) return false;
+
+    // проверка рекомендаций
     const matchesRecommendation = filters.recommendations.includes(
       place.recommendation,
     );
+    if (!matchesRecommendation) return false;
 
-    return (
-      (!query || text.includes(query)) &&
-      (!filters.category || place.category === filters.category) &&
-      matchesRecommendation
+    // проверка поиска
+    if (!query) return true;
+
+    const text = `${place.name} ${place.location.address}`.toLocaleLowerCase(
+      'ru',
     );
+    return text.includes(query);
   });
 }

@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useParams, useRouter } from 'next/navigation';
-import { useMemo, useState, useTransition } from 'react';
+import { useDeferredValue, useMemo, useState, useTransition } from 'react';
 import {
   AlertCircle,
   ListFilter,
@@ -74,9 +74,11 @@ export function PlacesExplorerClient({
     [places],
   );
   const { filters, setFilters, resetFilters } = usePlaceFilters(categories);
+  const deferredFilters = useDeferredValue(filters);
+
   const filteredPlaces = useMemo(
-    () => filterPlaces(places, filters),
-    [places, filters],
+    () => filterPlaces(places, deferredFilters),
+    [places, deferredFilters],
   );
   const placesOnMap = useMemo<PlaceOnMap[]>(
     () =>
