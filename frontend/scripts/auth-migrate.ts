@@ -10,6 +10,13 @@ async function main() {
   try {
     const { runMigrations } = await getMigrations(auth.options);
     await runMigrations();
+    authDatabase.exec(`
+      CREATE TABLE IF NOT EXISTS favorite (
+        userId TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+        placeId TEXT NOT NULL,
+        PRIMARY KEY (userId, placeId)
+      )
+    `);
     console.log('Auth database migrated.');
   } finally {
     if (authDatabase.open) authDatabase.close();
