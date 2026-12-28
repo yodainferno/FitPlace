@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS favorite (
+  userId TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+  placeId TEXT NOT NULL,
+  PRIMARY KEY (userId, placeId)
+);

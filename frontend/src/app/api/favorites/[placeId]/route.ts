@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { requestJson } from '@/src/shared/api';
-import { authDatabase, getSession } from '@/src/shared/lib/auth';
+import { getSession } from '@/src/shared/lib/auth';
+import { db } from '@/src/shared/lib/database';
 
 const placeSchema = z.object({
   id: z.string(),
@@ -23,9 +24,10 @@ async function changeFavorite(
 
   const userId = session.user.id;
   if (request.method === 'DELETE') {
-    authDatabase
-      .prepare('DELETE FROM favorite WHERE userId = ? AND placeId = ?')
-      .run(userId, placeId);
+    db.prepare('DELETE FROM favorite WHERE userId = ? AND placeId = ?').run(
+      userId,
+      placeId,
+    );
     return Response.json({ placeId, isFavorite: false });
   }
 
@@ -46,11 +48,9 @@ async function changeFavorite(
     return Response.json({ message: 'Место не найдено' }, { status: 404 });
   }
 
-  authDatabase
-    .prepare(
-      'INSERT INTO favorite (userId, placeId) VALUES (?, ?) ON CONFLICT (userId, placeId) DO NOTHING',
-    )
-    .run(userId, placeId);
+  db.prepare(
+    'INSERT INTO favorite (userId, placeId) VALUES (?, ?) ON CONFLICT (userId, placeId) DO NOTHING',
+  ).run(userId, placeId);
   return Response.json({ placeId, isFavorite: true });
 }
 

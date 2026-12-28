@@ -11,8 +11,8 @@ if (!env.NEXT_PUBLIC_MOCK_API_URL)
   additions.push('NEXT_PUBLIC_MOCK_API_URL=http://localhost:8000');
 if (!env.BETTER_AUTH_URL)
   additions.push('BETTER_AUTH_URL=http://localhost:3000');
-if (!env.AUTH_DATABASE_PATH)
-  additions.push('AUTH_DATABASE_PATH=.data/auth.sqlite');
+if (!env.DATABASE_PATH && !env.AUTH_DATABASE_PATH)
+  additions.push('DATABASE_PATH=.data/fitplace.sqlite');
 if (!env.BETTER_AUTH_SECRET)
   additions.push(`BETTER_AUTH_SECRET=${randomBytes(32).toString('base64')}`);
 

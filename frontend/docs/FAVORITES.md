@@ -20,6 +20,6 @@
 формат ID, 404 — место не найдено или не опубликовано, 502 — ошибка каталога.
 
 Для новой локальной базы выполни из корня `pnpm -C frontend auth:setup`
-и `pnpm -C frontend auth:migrate`. Таблица `favorite` находится в SQLite
+и `pnpm -C frontend db:migrate`. Таблица `favorite` находится в SQLite
 рядом с таблицами Better Auth. Для проверки через браузер войди на `/auth`,
 затем открой `/api/favorites`.
