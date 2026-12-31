@@ -21,7 +21,7 @@ export function SiteHeader() {
   const { data: session } = authClient.useSession();
   const section = '/' + pathname.split('/')[1];
 
-  const favoritesQuery = useFavorites(session?.user.id);
+  const favoritesQuery = useFavorites(session?.user.id, (ids) => ids.length);
 
   return (
     <header className="relative z-10 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 border-b border-border bg-background px-4 py-3 map:px-5 map:py-4">
@@ -70,9 +70,9 @@ export function SiteHeader() {
             >
               <Icon size={17} aria-hidden="true" />
               {label}
-              {href === '/favorites' && favoritesQuery.data && (
+              {href === '/favorites' && favoritesQuery.data !== undefined && (
                 <span className="min-w-5 rounded-full bg-primary/10 px-1 text-center text-xs tabular-nums text-primary">
-                  {favoritesQuery.data.length}
+                  {favoritesQuery.data}
                 </span>
               )}
             </Link>

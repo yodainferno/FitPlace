@@ -6,14 +6,16 @@ import { useUpdateFavorite } from '@/src/features/favorite/model/use-update-favo
 
 export function FavoriteButton({ placeId }: { placeId: string }) {
   const { data: session } = authClient.useSession();
-  const favoritesQuery = useFavorites(session?.user.id);
+  const favoritesQuery = useFavorites(session?.user.id, (ids) =>
+    ids.includes(placeId),
+  );
   //
   const updateFavoritesMutation = useUpdateFavorite(session?.user.id);
   //
 
   const isDisabled =
     !favoritesQuery.isSuccess || updateFavoritesMutation.isPending;
-  const isFavorite = favoritesQuery.data?.includes(placeId) ?? false;
+  const isFavorite = favoritesQuery.data;
   const Icon = isFavorite ? HeartX : Heart;
   const buttonLabel = isDisabled
     ? 'Ожидайте'
