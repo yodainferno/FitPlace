@@ -6,5 +6,6 @@ export function useFavorites(userId?: string) {
     queryKey: ['favorites', userId],
     queryFn: getFavorites,
     enabled: Boolean(userId),
+    refetchOnMount: false,
   });
 }

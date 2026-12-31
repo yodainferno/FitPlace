@@ -21,6 +21,7 @@ import { PlaceDetailsPhotos } from './place-details-photos';
 import { EditPlaceForm } from '@/src/features/edit-place';
 import { EditWorkingHoursForm } from '@/src/features/edit-working-hours';
 import { isModerator } from '@/src/shared/api/index.server';
+import { FavoriteButton } from '@/src/features/favorite';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);
@@ -55,9 +56,12 @@ export async function PlaceDetails({ id }: { id: Place['id'] }) {
   return (
     <article className="min-w-0 space-y-6 wrap-anywhere">
       <header className="space-y-3">
-        <p className="text-xs font-semibold text-primary">
-          {getPlaceCategoryLabel(place.category)}
-        </p>
+        <div className="flex justify-between">
+          <p className="text-xs font-semibold text-primary">
+            {getPlaceCategoryLabel(place.category)}
+          </p>
+          <FavoriteButton placeId={place.id} />
+        </div>
         <h1 className="text-2xl leading-tight font-semibold">{place.name}</h1>
         <PlaceRecommendationBadge
           value={place.recommendation}
