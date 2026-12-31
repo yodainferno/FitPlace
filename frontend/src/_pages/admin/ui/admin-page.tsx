@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { z } from 'zod';
 import { Pencil } from 'lucide-react';
-import { requestJson, requireModeratorAccess } from '@/src/shared/api';
+import { requestJson } from '@/src/shared/api';
+import { requireModeratorAccess } from '@/src/shared/api/index.server';
 import { getPlaceCategoryLabel } from '@/src/entities/place';
 
 const statuses = {

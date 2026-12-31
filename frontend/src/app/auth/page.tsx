@@ -10,7 +10,7 @@ export default async function Page({ searchParams }: PageProps<'/auth'>) {
   const { from } = await searchParams;
   const target =
     typeof from === 'string' &&
-    /^\/(places|categories|admin)([/?]|$)/.test(from) &&
+    /^\/(places|categories|admin|favorites)([/?]|$)/.test(from) &&
     !/[\\\s]/.test(from)
       ? from
       : '/places';

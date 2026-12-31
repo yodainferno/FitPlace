@@ -20,7 +20,7 @@ import { getPlacePhotos } from '@/src/entities/photo';
 import { PlaceDetailsPhotos } from './place-details-photos';
 import { EditPlaceForm } from '@/src/features/edit-place';
 import { EditWorkingHoursForm } from '@/src/features/edit-working-hours';
-import { isModerator } from '@/src/shared/api';
+import { isModerator } from '@/src/shared/api/index.server';
 
 export async function PlaceDetails({ id }: { id: Place['id'] }) {
   const reviewsResponsePromise = getPlaceReviews(id);

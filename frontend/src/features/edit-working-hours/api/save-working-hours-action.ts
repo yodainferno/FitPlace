@@ -7,7 +7,7 @@ import {
   editWorkingHoursSchema,
   type EditWorkingHoursState,
 } from '../model/working-hours-schema';
-import { isModerator } from '@/src/shared/api';
+import { isModerator } from '@/src/shared/api/index.server';
 
 export async function saveWorkingHoursAction(
   _previousState: EditWorkingHoursState,

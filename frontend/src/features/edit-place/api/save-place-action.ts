@@ -6,7 +6,7 @@ import {
   editPlaceSchema,
   type EditPlaceState,
 } from '../model/edit-place-schema';
-import { isModerator } from '@/src/shared/api';
+import { isModerator } from '@/src/shared/api/index.server';
 
 export async function savePlaceAction(
   _previousState: EditPlaceState,
